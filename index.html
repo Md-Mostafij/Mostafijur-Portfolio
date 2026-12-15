@@ -6,6 +6,7 @@
 <meta name="description" content="Academic portfolio of Mostafijur Rahman, student of Science of Hadith and Islamic Studies at IIUC.">
 <title>Mostafijur Rahman | Academic Portfolio</title>
   <link rel="icon" type="image/jpeg" href="favicon.png.jpeg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{--bg:#f6f7f3;--ink:#17251f;--muted:#64736b;--green:#123d2d;--green2:#1d5941;--gold:#c7a45b;--line:#e2e8e1;--white:#fff}
 *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
@@ -57,6 +58,35 @@ footer{text-align:center;padding:22px;color:#748078;font-size:.85rem;background:
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:780px){.menu{display:block}nav{display:none;position:absolute;top:64px;left:0;right:0;background:white;padding:18px 24px 22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex;border-radius:14px;margin:0 14px;width:calc(100% - 28px);gap:4px}nav.open a{width:100%}.hero-inner{grid-template-columns:1fr;text-align:center;gap:35px;padding-top:55px}.hero p{margin:auto}.hero-actions{justify-content:center}.photo-frame{width:270px}.photo-frame img{height:340px}.about-grid,.cards,.three,.contact-grid{grid-template-columns:1fr}section{padding:65px 0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  .contact-icons-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.contact-pill:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.pill-email { background-color: #d97706; }
+.pill-whatsapp { background-color: #25D366; }
+.pill-facebook { background-color: #1877F2; }
+.pill-instagram { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
 </style>
 </head>
 <body>
@@ -120,9 +150,37 @@ footer{text-align:center;padding:22px;color:#748078;font-size:.85rem;background:
 </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap"><div class="section-head"><div class="kicker">Let's Connect</div><h2>Contact</h2><p class="lead">Feel free to contact me for academic collaboration, learning opportunities or a friendly conversation.</p></div>
-<div class="contact-grid"><div class="contact-item"><small>Email</small><a href="mailto:mdmostafij9857@gmail.com">mdmostafij9857@gmail.com</a></div><div class="contact-item"><small>Phone</small><a href="tel:+8801823309857">+8801823309857</a></div><div class="contact-item"><small>WhatsApp</small><a href="https://wa.me/8801823309857" target="_blank" rel="noopener">Message me on WhatsApp</a></div><div class="contact-item"><small>Facebook</small><a href="https://www.facebook.com/share/19p71nmyML/" target="_blank" rel="noopener">Visit Facebook Profile</a></div><div class="contact-item"><small>Instagram</small><a href="https://www.instagram.com/mostafi948?bqrl=aTJleDhydWx2bXRn" target="_blank" rel="noopener">Visit Instagram Profile</a></div></div>
-</div></section>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Let's Connect</div>
+      <h2>Contact</h2>
+      <p class="lead">Feel free to contact me for academic collaboration, learning opportunities or a friendly conversation.</p>
+    </div>
+
+    <div class="contact-icons-wrap">
+      <a href="mailto:mdmostafij9857@gmail.com" class="contact-pill pill-email">
+        <i class="fa-solid fa-envelope"></i>
+        <span>Email</span>
+      </a>
+
+      <a href="https://wa.me/8801823309857" target="_blank" rel="noopener" class="contact-pill pill-whatsapp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>WhatsApp</span>
+      </a>
+
+      <a href="https://www.facebook.com/share/19p71nmyML/" target="_blank" rel="noopener" class="contact-pill pill-facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+        <span>Facebook</span>
+      </a>
+
+      <a href="https://www.instagram.com/mostafi948?bqrl=aTJleDhydWx2bXRn" target="_blank" rel="noopener" class="contact-pill pill-instagram">
+        <i class="fa-brands fa-instagram"></i>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </div>
+</section>
 </main>
 <footer>© <span id="year"></span> Md Mostafijur Rahman · Academic Portfolio</footer>
 <script>
