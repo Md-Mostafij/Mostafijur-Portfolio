@@ -87,80 +87,6 @@ footer{text-align:center;padding:22px;color:#748078;font-size:.85rem;background:
 .pill-whatsapp { background-color: #25D366; }
 .pill-facebook { background-color: #1877F2; }
 .pill-instagram { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
-  .theme-toggle-btn {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid #d1d5db;
-  background: transparent;
-  color: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.theme-toggle-btn:hover {
-  opacity: 0.85;
-}
-
-/* Dark Mode থিম */
-body.dark-mode {
-  background-color: #0f172a;
-  color: #f1f5f9;
-}
-
-body.dark-mode header {
-  background: rgba(15, 23, 42, 0.92);
-  border-bottom-color: #1e293b;
-}
-
-body.dark-mode nav {
-  background: #1e293b;
-  border-color: #334155;
-}
-
-body.dark-mode nav a {
-  color: #e2e8f0;
-}
-
-body.dark-mode section:not(.contact),
-body.dark-mode .card,
-body.dark-mode .item-card,
-body.dark-mode .skill-card,
-body.dark-mode .info-card {
-  background-color: #1e293b;
-  color: #f1f5f9;
-  border-color: #334155;
-}
-
-/* নিচ থেকে ওপরে নেওয়ার তীর (Scroll to Top) বাটন */
-#scrollTopBtn {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: none;
-  background-color: #123d2d;
-  color: #ffffff;
-  font-size: 20px;
-  cursor: pointer;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-  z-index: 999;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-#scrollTopBtn:hover {
-  transform: translateY(-3px);
-}
-
-#scrollTopBtn.show {
-  display: flex;
-}
 </style>
 </head>
 <body>
@@ -169,9 +95,7 @@ body.dark-mode .info-card {
 <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 <nav id="navLinks">
 <a href="#about">About</a><a href="#education">Education</a><a href="#interests">Interests</a><a href="#courses">Courses</a><a href="#skills">Skills</a><a href="#activities">Activities</a><a href="#articles">Articles</a><a href="#contact">Contact</a>
-</nav></div><button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Dark or Light Mode">
-  Dark / Light
-</button></header>
+</nav></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-inner">
 <div>
@@ -270,39 +194,6 @@ document.querySelectorAll('main section[id]').forEach(section=>sectionObserver.o
 document.getElementById('year').textContent=new Date().getFullYear();
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
 document.querySelectorAll('section:not(.hero) .section-head, .item-card, .skill-card, .info-card, .about-copy').forEach(el=>{el.classList.add('reveal');observer.observe(el);});
-// Dark / Light Mode Toggle
-const themeToggle = document.getElementById('themeToggle');
-if (themeToggle) {
-  if (localStorage.getItem('siteTheme') === 'dark') {
-    document.body.classList.add('dark-mode');
-  }
-
-  themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('dark-mode');
-    const isDark = document.body.classList.contains('dark-mode');
-    localStorage.setItem('siteTheme', isDark ? 'dark' : 'light');
-  });
-}
-
-// Scroll to Top Button
-const scrollTopBtn = document.getElementById('scrollTopBtn');
-if (scrollTopBtn) {
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 250) {
-      scrollTopBtn.classList.add('show');
-    } else {
-      scrollTopBtn.classList.remove('show');
-    }
-  });
-
-  scrollTopBtn.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
-}
 </script>
-  <button type="button" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
 </body>
 </html>
